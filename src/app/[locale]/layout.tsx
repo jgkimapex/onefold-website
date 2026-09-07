@@ -15,9 +15,39 @@ const outfit = Outfit({
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const title = locale === 'ko'
+    ? "ONEfold - 모든 파일과 링크를 하나의 폴더에 보관하세요."
+    : "ONEfold - Keep all files and links in one folder.";
+  const description = locale === 'ko'
+    ? "모든 파일과 링크를 하나의 폴더에 보관하세요. (문서, 사진, 오디오, 비디오, 인터넷 링크 등)"
+    : "Keep all files and links in one folder. (Documents, photos, audio, video, internet links, etc.)";
+
   return {
-    title: locale === 'ko' ? "ONEfold - 모든 파일과 링크를 하나의 폴더에 보관하세요." : "ONEfold - Keep all files and links in one folder.",
-    description: locale === 'ko' ? "모든 파일과 링크를 하나의 폴더에 보관하세요. (문서, 사진, 오디오, 비디오, 인터넷 링크 등)" : "Keep all files and links in one folder. (Documents, photos, audio, video, internet links, etc.)",
+    metadataBase: new URL('https://www.onefoldapp.com'),
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      url: `/${locale}`,
+      siteName: 'ONEfold',
+      images: [
+        {
+          url: '/onefold-social.png',
+          width: 1024,
+          height: 1024,
+          type: 'image/png',
+          alt: 'ONEfold',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      description,
+      images: ['/onefold-social.png'],
+    },
   };
 }
 
